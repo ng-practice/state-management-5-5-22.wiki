@@ -1,4 +1,4 @@
-## Setup
+## 1. Setup
 > 5min
 
 - Install @ngrx/store with	`ng add @ngrx/store`.
@@ -8,7 +8,8 @@
   
 - Make sure having Redux Devtools installed in your Browser ([Chrome](https://chrome.google.com/webstore/detail/redux-devtools/lmhkpmbekcpmknklioeibfkpmmfibljd?hl=en), [Firefox](https://addons.mozilla.org/de/firefox/addon/reduxdevtools/)).
 
-## Dispatch an Action
+## 2. Dispatch an Action
+> 10min
 
 - Create a new directory _book/store/_.
 - Create the file _store/book-collection.actions.ts_.
@@ -51,3 +52,5 @@ __Replace relative import paths with path-alias__
 ```ts
 import { createBookStart } from '@store/book';
 ```
+
+3. 
