@@ -393,3 +393,24 @@ const state = bookCollectionReducer(initialState, action);
 ### Bonus
 
 - Write tests for every action handled by `bookCollectionReducer`.
+
+## 16. Workspace
+
+- Migrate to NX
+- If you are using path aliases, you need to update them manually
+- Create an App-Library for books
+
+
+### Hint
+
+```bash
+ npx @angular/cli add @nrwl/angular
+``` 
+
+```diff
+"paths": {
+-      "@store/book": ["./src/app/book/store/index"],
+-      "@store/router": ["./src/app/store/router/index"]
++      "@store/book": ["./apps/workshop/src/app/book/store/index"],
++      "@store/router": ["./apps/workshop/src/app/store/router/index"]
+    },
