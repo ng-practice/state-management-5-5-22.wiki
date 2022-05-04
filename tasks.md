@@ -253,7 +253,7 @@ export const updateBookStart = createAction('[Book] Update Book Started', props<
 export const updateBookComplete = createAction('[Book] Update Book Completed', props<{ update: Book }>());
 ```
 
-11. Router Store
+## 11. Router Store
 > 10min
 
 - Install the RouterStore by executing `ng add @ngrx/router-store`
@@ -285,3 +285,101 @@ __Replace relative import paths with path-alias__
   "@store/router": ["./src/app/store/router/index"]
 }
 ```
+
+## 12. Entity
+> 10min
+
+- Install NgRx Entity by executing `ng add @ngrx/entity`.
+- Update the interface `BookCollectionSlice` to extend `EntityState<Book>`.
+- Update the reducer `bookCollectionReducer` using the _EntityAdapter_-Methods _getInitialState, addOne, updateOne, removeOne, setAll_. 
+- Use the selector `selectAll` of the entityAdapter for the selector `bookCollection`
+
+### Hint
+
+```ts
+// book-collection.slice.ts
+export type BookCollectionSlice = EntityState<Book>;
+
+// book-collection.reducer.ts
+const adapter = createEntityAdapter<Book>({ selectId: model => model.isbn });
+```
+
+## 13. Mock Selector
+> 10min
+
+- Open _book-list.component.spec.ts_.
+- Fix the failing test.
+- Replace the _BookApiService_-Mock with a Selector-Mock.
+
+> _Ressource: [NgRx Testing](https://ngrx.io/guide/store/testing#using-mock-selectors)_
+
+### Hint
+
+```ts
+import { MockStore, provideMockStore } from '@ngrx/store/testing';
+
+providers: [provideMockStore()],
+ 
+store = TestBed.inject(MockStore);
+store.overrideSelector(bookCollection as any, [new BookNa()]);
+```
+
+## 14. Test | Action - Effect - Reducer - Selector 
+
+- Create _book/store/book-collection.effects.spec.ts_
+- Write a test verifying that dispatching `createBookStart` ends up in caching the created book in the Store.
+- The flow of the test could be
+  - Set up a mock for the BookApiService
+  - Configure the TestBed to import EffectsModule.forRoot, StoreModule.forRoot, StoreModule.forFeature.
+  - Dispatch the action createBookStart with a mocked book
+  - Use the selector bookCollection to query the books of the store
+  - Assert that the dispatched book is part of the collection
+
+### Hint
+> 15min
+
+```ts
+// Service Mock
+bookApiMock = jasmine.createSpyObj<BookApiService>(['create']);
+bookApiMock.create.and.returnValue(of(book));
+
+// TestBed
+TestBed.configureTestingModule({
+  imports: [
+    RouterTestingModule,
+    EffectsModule.forRoot([BookCollectionEffects]),
+    StoreModule.forRoot({}),
+    StoreModule.forFeature(bookFeatureName, bookReducers)
+  ],
+  providers: [{ provide: BookApiService, useFactory: () => bookApiMock }]
+});
+
+// Act
+store.dispatch(createBookStart({ book }));
+
+// Assertion
+store.select(bookCollection).subscribe(books => {
+  expect(books).toContain(book);
+  done();
+});
+```
+
+## 15 Test | Reducer
+> 10min
+
+- Create the file _book/store/book-collection.reducer.spec.ts_
+- Write a test ensuring that action `bookCreateComplete` adds a book to the store.
+
+> _This task contains a bonus part._
+
+### Hint
+
+```ts
+const initialState: EntityState<Book> = { entities: {}, ids: [] };
+const action = createBookComplete({ book });
+const state = bookCollectionReducer(initialState, action);
+```
+
+### Bonus
+
+- Write tests for every action handled by `bookCollectionReducer`.
