@@ -180,7 +180,7 @@ switchMap(params => this.store.select(bookByIsbn(params.isbn)))
 
 - Use the selector `bookByIsbn` in _book-edit.component.ts_, too.
 
-## 7 ActionReducerMap<T>
+## 7. ActionReducerMap<T>
 > 5min
 
 - Open _book/store/book.feature.ts_.
