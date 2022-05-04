@@ -271,6 +271,15 @@ export const updateBookComplete = createAction('[Book] Update Book Completed', p
 
 > _Notice that each component that is fully migrated has only one dependency, the Store._
 
+### Hint
+You can updating the effects as well retrieving the `params` from the store as well.
+
+```ts
+ // ...
+ concatLatestFrom(() => this.store.select(selectRouteParam('isbn'))),
+ exhaustMap(([, bookIsbn]) => this.bookApi.delete({ bookIsbn }),
+```
+
 ### Bonus
 
 __Replace relative import paths with path-alias__
