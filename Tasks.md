@@ -54,6 +54,7 @@ import { createBookStart } from '@store/book';
 ```
 
 ## 3. Reducer
+> 10min
 
 __Introduce Reducer__
 
