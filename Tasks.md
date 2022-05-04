@@ -318,8 +318,8 @@ const adapter = createEntityAdapter<Book>({ selectId: model => model.isbn });
 > 10min
 
 - Open _book-list.component.spec.ts_.
-- Fix the failing test.
-- Replace the _BookApiService_-Mock with a Selector-Mock.
+- Write a test ensuring that books are rendered in the template
+- Therefore, mock the selector to return a collection of fake books.
 
 > _Ressource: [NgRx Testing](https://ngrx.io/guide/store/testing#using-mock-selectors)_
 
