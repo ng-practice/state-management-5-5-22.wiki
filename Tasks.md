@@ -53,6 +53,8 @@ __Replace relative import paths with path-alias__
 import { createBookStart } from '@store/book';
 ```
 
+[Solution](https://github.com/ng-practice/state-management-5-5-22/commit/dd298ee489bd9f1a1039c4da913775881c93c732)
+
 ## 3. Reducer
 > 10min
 
@@ -97,6 +99,8 @@ export  const bookCollectionReducer = createReducer(/* ... */)
 StoreModule.forFeature(bookFeatureName, { bookCollection: bookCollectionReducer })
 ```
 
+[Solution](https://github.com/ng-practice/state-management-5-5-22/commit/6d9466aacc8cccdc0734968f7410ad749a777bee)
+
 ## 4. Store Select
 
 - Open _book-list.component.ts_
@@ -129,6 +133,8 @@ __Select data__
 this.store.select(state => state.<feature name>.<slice>.<data>)
 ```
 
+[Solution](https://github.com/ng-practice/state-management-5-5-22/commit/3879c7bd438e11a216848904021bb8d03d4ee8cf)
+
 ## 5. Selector
 > 5min
 
@@ -152,6 +158,8 @@ createFeatureSelector<{ bookCollection: BookCollectionSlice }>(bookFeatureName);
 
 createSelector();
 ```
+
+[Solution](https://github.com/ng-practice/state-management-5-5-22/commit/e713183778b4b71377dd6ed33be33f1dc21affba)
 
 ## 6. Selectors with Parameters
 > 10min
@@ -181,6 +189,8 @@ switchMap(params => this.store.select(bookByIsbn(params.isbn)))
 
 - Use the selector `bookByIsbn` in _book-edit.component.ts_, too.
 
+[Solution](https://github.com/ng-practice/state-management-5-5-22/commit/ec5d69751eeb4192d672ab32d3f69d2ce1b7c5da)
+
 ## 7. ActionReducerMap<T>
 > 5min
 
@@ -192,6 +202,8 @@ switchMap(params => this.store.select(bookByIsbn(params.isbn)))
 
 - Open _book.module.ts_.
 - Update the `StoreModule.forFeature`-declaration to use `bookReducer`, replacing the inline configuration for reducers.
+
+[Solution](https://github.com/ng-practice/state-management-5-5-22/commit/fcbedbf1340b7bf2520bbc45a38eb6b831280c68)
 
 ## 8. Effects I
 > 10min
@@ -227,6 +239,8 @@ export const loadBooksStart = createAction('[Book] Load Books Started');
 export const loadBooksComplete = createAction('[Book] Load Books Completed', props<{ books: Book[] }>());
 ```
 
+[Solution](https://github.com/ng-practice/state-management-5-5-22/commit/ebebd0cbc95f4b3ce4b09591d3326f25a464db9e)
+
 ## 9. Effects II
 > 15min
 
@@ -237,6 +251,8 @@ export const loadBooksComplete = createAction('[Book] Load Books Completed', pro
 ```
 export const createBookComplete = createAction('[Book] Create Book Completed', props<{ book: Book }>());
 ```
+
+[Solution](https://github.com/ng-practice/state-management-5-5-22/commit/0ea14cb34bdf1f5836570f369d67c4393fe39011)
 
 ### 10. Effects III
 > 10min
@@ -253,6 +269,8 @@ export const deleteBookComplete = createAction('[Book] Delete Book Completed', p
 export const updateBookStart = createAction('[Book] Update Book Started', props<{ patch: Book }>());
 export const updateBookComplete = createAction('[Book] Update Book Completed', props<{ update: Book }>());
 ```
+
+[Solution](https://github.com/ng-practice/state-management-5-5-22/commit/c82adde9d9c91b96b3b4e456b0a5b2855cb4f815)
 
 ## 11. Router Store
 > 10min
@@ -296,6 +314,8 @@ __Replace relative import paths with path-alias__
 }
 ```
 
+[Solution](https://github.com/ng-practice/state-management-5-5-22/commit/e157b7cea9bebb704f5e7024157c5c8c788dff38)
+
 ## 12. Entity
 > 10min
 
@@ -313,6 +333,8 @@ export type BookCollectionSlice = EntityState<Book>;
 // book-collection.reducer.ts
 const adapter = createEntityAdapter<Book>({ selectId: model => model.isbn });
 ```
+
+[Solution](https://github.com/ng-practice/state-management-5-5-22/commit/6fd835bdf3825bcf44eb4b463a65660fcd45944d)
 
 ## 13. Mock Selector
 > 10min
@@ -333,6 +355,8 @@ providers: [provideMockStore()],
 store = TestBed.inject(MockStore);
 store.overrideSelector(bookCollection as any, [new BookNa()]);
 ```
+
+[Solution](https://github.com/ng-practice/state-management-5-5-22/commit/a14c801d0dd12ff1a969eceb8105958ec188f325)
 
 ## 14. Test | Action - Effect - Reducer - Selector 
 
@@ -374,6 +398,8 @@ store.select(bookCollection).subscribe(books => {
 });
 ```
 
+[Solution](https://github.com/ng-practice/state-management-5-5-22/commit/eda02720e3a9512d382a6afcb08a5663d1870927)
+
 ## 15 Test | Reducer
 > 10min
 
@@ -393,6 +419,8 @@ const state = bookCollectionReducer(initialState, action);
 ### Bonus
 
 - Write tests for every action handled by `bookCollectionReducer`.
+
+[Solution](https://github.com/ng-practice/state-management-5-5-22/commit/fc08865d33cf3e590d71e54089046e0b5c409300)
 
 ## 16. Workspace
 
