@@ -272,7 +272,27 @@ export const updateBookComplete = createAction('[Book] Update Book Completed', p
 
 [Solution](https://github.com/ng-practice/state-management-5-5-22/commit/c82adde9d9c91b96b3b4e456b0a5b2855cb4f815)
 
-## 11. Router Store
+## 11. Entity
+> 10min
+
+- Install NgRx Entity by executing `ng add @ngrx/entity`.
+- Update the interface `BookCollectionSlice` to extend `EntityState<Book>`.
+- Update the reducer `bookCollectionReducer` using the _EntityAdapter_-Methods _getInitialState, addOne, updateOne, removeOne, setAll_. 
+- Use the selector `selectAll` of the entityAdapter for the selector `bookCollection`
+
+### Hint
+
+```ts
+// book-collection.slice.ts
+export type BookCollectionSlice = EntityState<Book>;
+
+// book-collection.reducer.ts
+const adapter = createEntityAdapter<Book>({ selectId: model => model.isbn });
+```
+
+[Solution](https://github.com/ng-practice/state-management-5-5-22/commit/6fd835bdf3825bcf44eb4b463a65660fcd45944d)
+
+## 12. Router Store
 > 10min
 
 - Install the RouterStore by executing `ng add @ngrx/router-store`
@@ -315,26 +335,6 @@ __Replace relative import paths with path-alias__
 ```
 
 [Solution](https://github.com/ng-practice/state-management-5-5-22/commit/e157b7cea9bebb704f5e7024157c5c8c788dff38)
-
-## 12. Entity
-> 10min
-
-- Install NgRx Entity by executing `ng add @ngrx/entity`.
-- Update the interface `BookCollectionSlice` to extend `EntityState<Book>`.
-- Update the reducer `bookCollectionReducer` using the _EntityAdapter_-Methods _getInitialState, addOne, updateOne, removeOne, setAll_. 
-- Use the selector `selectAll` of the entityAdapter for the selector `bookCollection`
-
-### Hint
-
-```ts
-// book-collection.slice.ts
-export type BookCollectionSlice = EntityState<Book>;
-
-// book-collection.reducer.ts
-const adapter = createEntityAdapter<Book>({ selectId: model => model.isbn });
-```
-
-[Solution](https://github.com/ng-practice/state-management-5-5-22/commit/6fd835bdf3825bcf44eb4b463a65660fcd45944d)
 
 ## 13. Mock Selector
 > 10min
